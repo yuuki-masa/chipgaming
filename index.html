@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Chipset Gaming Android (2027)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Daftar Chipset Gaming Android</h1>
+    <p class="subtitle">Rangkuman dari entry-level sampai flagship, lengkap dengan fabrikasi, skor AnTuTu, dan contoh HP (awal 2027).</p>
+
+    <div class="page-nav">
+      <a href="index.html" class="active">1. Daftar Chipset</a>
+      <a href="performa.html">2. Fabrikasi & Performa Game</a>
+    </div>
+
+    <div class="filter-links" id="filterBtns">
+      <button class="active" data-cat="all">Semua</button>
+      <button data-cat="flagship">Flagship</button>
+      <button data-cat="upper">Upper Mid</button>
+      <button data-cat="mid">Mid-Range</button>
+      <button data-cat="entry">Entry-Level</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Chipset</th>
+            <th>Fabrikasi</th>
+            <th>Skor AnTuTu</th>
+            <th>Contoh HP</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="notes">
+      <h2>Catatan</h2>
+      <ul>
+        <li>Skor AnTuTu pakai acuan versi 11/12, jadi angkanya memang lebih tinggi dibanding tes versi lama (v9/v10).</li>
+        <li>Dua HP dengan chipset yang sama tetap bisa beda performa pas dipakai main game lama, tergantung ukuran pendingin (<em>vapor chamber</em>) dan setelan dari pabrikannya.</li>
+      </ul>
+    </div>
+
+    <footer>
+      Update terakhir: Januari 2027
+    </footer>
+  </div>
+
+  <script>
+    const dataChipset = [
+      {
+        cat: "flagship",
+        tier: "Flagship",
+        name: "Snapdragon 8 Elite Gen 5",
+        fab: "3 nm (TSMC)",
+        score: "3.950.000 - 4.033.000",
+        phones: "OPPO Find X9 Ultra, vivo X300 Ultra, realme GT 8 Pro, Galaxy S26 Ultra, OnePlus 15, iQOO 15"
+      },
+      {
+        cat: "upper",
+        tier: "Upper Mid-Range",
+        name: "Snapdragon 8s Gen 4",
+        fab: "4 nm",
+        score: "1.930.000 - 2.366.000",
+        phones: "OnePlus Nord 6, POCO F7, iQOO Neo 10, OPPO K13 Turbo Pro, Nothing Phone (3)"
+      },
+      {
+        cat: "upper",
+        tier: "Upper Mid-Range",
+        name: "Dimensity 8500 Ultra",
+        fab: "4 nm",
+        score: "2.135.000 - 2.136.000",
+        phones: "Xiaomi 17T, Redmi Turbo 5, POCO X8 Pro"
+      },
+      {
+        cat: "mid",
+        tier: "Mid-Range",
+        name: "Snapdragon 7 Gen 4",
+        fab: "4 nm (TSMC)",
+        score: "1.330.000 - 1.464.000",
+        phones: "POCO X8s, OPPO Reno 16 5G, vivo V70 / V80, realme 16 Pro+, Motorola Edge 70, Nothing Phone (4a) Pro"
+      },
+      {
+        cat: "entry",
+        tier: "Entry-Level (5G)",
+        name: "Dimensity 6300",
+        fab: "6 nm",
+        score: "560.000 - 633.000",
+        phones: "realme 16T 5G, Redmi 17C 5G, OPPO K14 5G, POCO C85 5G, Galaxy F16 5G"
+      },
+      {
+        cat: "entry",
+        tier: "Entry-Level (4G)",
+        name: "Helio G99",
+        fab: "6 nm",
+        score: "554.000 - 591.000",
+        phones: "Tecno Camon 30, Infinix Hot 40 Pro, Infinix Note 40, Redmi Note 14 4G, Tecno Pova 6"
+      }
+    ];
+
+    const tbody = document.getElementById("tableBody");
+    const buttons = document.querySelectorAll("#filterBtns button");
+    let activeCat = "all";
+
+    function renderChipsets() {
+      const rows = dataChipset.filter(item => activeCat === "all" || item.cat === activeCat);
+      tbody.innerHTML = rows.map(item => `
+        <tr>
+          <td>
+            <strong>${item.name}</strong>
+            <span class="tier">${item.tier}</span>
+          </td>
+          <td>${item.fab}</td>
+          <td class="mono">${item.score}</td>
+          <td>${item.phones}</td>
+        </tr>
+      `).join("");
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderChipsets();
+      });
+    });
+
+    renderChipsets();
+  </script>
+</body>
+</html>
